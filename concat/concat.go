@@ -399,12 +399,12 @@ func concatCommandArgs(datas []ClipData, bgms []string, output string, w, h, fps
 	// Pre func
 	pre = func() error {
 		for _, c := range clips {
-			//if c.Subtitle != "" {
-			if err := c.WriteTempSRTFile(); err != nil {
-				log.Printf("WriteTempSRTFile for %v error: %v", c, err)
-				return err
+			if c.Subtitle != "" {
+				if err := c.WriteTempSRTFile(); err != nil {
+					log.Printf("WriteTempSRTFile for %v error: %v", c, err)
+					return err
+				}
 			}
-			//}
 		}
 		return nil
 	}
@@ -412,12 +412,12 @@ func concatCommandArgs(datas []ClipData, bgms []string, output string, w, h, fps
 	// Post func
 	post = func() error {
 		for _, c := range clips {
-			//if c.Subtitle != "" {
-			if err := c.RemoveTempSRTFile(); err != nil {
-				log.Printf("RemoveTempSRTFile for %v error: %v", c, err)
-				return err
+			if c.Subtitle != "" {
+				if err := c.RemoveTempSRTFile(); err != nil {
+					log.Printf("RemoveTempSRTFile for %v error: %v", c, err)
+					return err
+				}
 			}
-			//}
 		}
 		return nil
 	}
