@@ -98,5 +98,6 @@ output.mp4
 !*.srt
 !*.SRT
 
-# Ignore output in everywhere
-output
+# Ignore output/README.md
+output/*
+!output/README.md
