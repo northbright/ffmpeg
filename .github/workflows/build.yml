@@ -45,9 +45,6 @@ jobs:
     - name: Run FFmpeg
       run: ffmpeg -version
 
-    - name: Make output dir
-      run: mkdir -p ./output
-
     - name: Build
       run: go build -v ./...
 
